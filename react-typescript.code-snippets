@@ -1,0 +1,68 @@
+{
+  "React Functional Component": {
+    "prefix": "rfc",
+    "body": [
+      "interface ${1:ComponentName}Props {",
+      "  $2",
+      "}",
+      "",
+      "export function ${1:ComponentName}({ $3 }: ${1:ComponentName}Props) {",
+      "  return (",
+      "    <div className=\"$4\">",
+      "      $0",
+      "    </div>",
+      "  );",
+      "}"
+    ],
+    "description": "Create a React functional component with TypeScript"
+  },
+  "Luxury Card Component": {
+    "prefix": "lcard",
+    "body": [
+      "<Card className=\"glass-card luxury-hover\">",
+      "  <CardHeader>",
+      "    <CardTitle className=\"luxury-subheading\">$1</CardTitle>",
+      "    <CardDescription className=\"modern-text\">$2</CardDescription>",
+      "  </CardHeader>",
+      "  <CardContent>",
+      "    $0",
+      "  </CardContent>",
+      "</Card>"
+    ],
+    "description": "Create a luxury-styled card component"
+  },
+  "Premium Button": {
+    "prefix": "pbtn",
+    "body": [
+      "<Button className=\"premium-button\" onClick={$1}>",
+      "  $2",
+      "  <${3:ArrowRight} className=\"ml-2 h-4 w-4\" />",
+      "</Button>"
+    ],
+    "description": "Create a premium styled button"
+  },
+  "Glass Navigation": {
+    "prefix": "gnav",
+    "body": [
+      "<nav className=\"glass-nav\">",
+      "  <div className=\"container mx-auto px-4 lg:px-6\">",
+      "    <div className=\"flex h-16 items-center justify-between\">",
+      "      $0",
+      "    </div>",
+      "  </div>",
+      "</nav>"
+    ],
+    "description": "Create a glass navigation component"
+  },
+  "Dashboard Tab Content": {
+    "prefix": "dtab",
+    "body": [
+      "<TabsContent value=\"$1\" className=\"space-y-6\">",
+      "  <div className=\"grid gap-6 md:grid-cols-2 lg:grid-cols-3\">",
+      "    $0",
+      "  </div>",
+      "</TabsContent>"
+    ],
+    "description": "Create a dashboard tab content structure"
+  }
+}

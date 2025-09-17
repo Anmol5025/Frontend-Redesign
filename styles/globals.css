@@ -1,0 +1,545 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 14px;
+  --background: #f7f4f0;
+  --foreground: #1a2922;
+  --card: #ffffff;
+  --card-foreground: #1a2922;
+  --popover: #ffffff;
+  --popover-foreground: #1a2922;
+  --primary: #4a7c59;
+  --primary-foreground: #ffffff;
+  --secondary: #f0f4f1;
+  --secondary-foreground: #1a2922;
+  --muted: #e8ede9;
+  --muted-foreground: #2d4a3b;
+  --accent: #e2ebe4;
+  --accent-foreground: #2d4a3b;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: #e2ebe4;
+  --input: #ffffff;
+  --input-background: #ffffff;
+  --switch-background: #c8d4cb;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: #4a7c59;
+  --chart-1: #6b9a76;
+  --chart-2: #8db095;
+  --chart-3: #a8c5ad;
+  --chart-4: #4a7c59;
+  --chart-5: #3d6248;
+  --radius: 0.625rem;
+  --sidebar: #f8faf9;
+  --sidebar-foreground: #2d4a3b;
+  --sidebar-primary: #4a7c59;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f0f4f1;
+  --sidebar-accent-foreground: #2d4a3b;
+  --sidebar-border: #e2ebe4;
+  --sidebar-ring: #4a7c59;
+  
+  /* Luxury Premium Design Tokens */
+  --luxury-gold: #d4af37;
+  --luxury-gold-light: #f4e4a1;
+  --luxury-gold-dark: #b8941f;
+  --luxury-bronze: #cd7f32;
+  --luxury-platinum: #e5e4e2;
+  --luxury-emerald: #50c878;
+  --luxury-emerald-dark: #1e3d2a;
+  --premium-gradient: linear-gradient(135deg, #d4af37 0%, #50c878 50%, #4a7c59 100%);
+  --premium-gradient-subtle: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(80, 200, 120, 0.1) 50%, rgba(74, 124, 89, 0.1) 100%);
+  --glass-bg: rgba(255, 255, 255, 0.25);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  --classic-serif: 'Playfair Display', serif;
+  --modern-sans: 'Inter', sans-serif;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/**
+ * Base typography. This is not applied to elements which have an ancestor with a Tailwind text class.
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h2 {
+      font-size: var(--text-xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h3 {
+      font-size: var(--text-lg);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h4 {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    p {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+
+    label {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    button {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    input {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+  scroll-behavior: smooth;
+}
+
+/* Premium Luxury Typography */
+.luxury-heading {
+  font-family: var(--classic-serif);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  background: var(--premium-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  /* Fallback for browsers that don't support background-clip */
+  color: var(--luxury-emerald-dark);
+}
+
+/* Ensure gradient text has better fallback */
+@supports not (background-clip: text) {
+  .luxury-heading {
+    color: var(--luxury-emerald-dark) !important;
+    background: none !important;
+    -webkit-text-fill-color: var(--luxury-emerald-dark) !important;
+  }
+}
+
+.luxury-subheading {
+  font-family: var(--classic-serif);
+  font-weight: 500;
+  color: var(--luxury-emerald-dark);
+  line-height: 1.4;
+}
+
+.modern-text {
+  font-family: var(--modern-sans);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--foreground);
+}
+
+/* Glassmorphism Components */
+.glass-card {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+  position: relative;
+  overflow: hidden;
+  
+  /* Ensure text is readable */
+  color: var(--foreground);
+}
+
+/* Improve text contrast within glass cards */
+.glass-card * {
+  text-shadow: none;
+}
+
+.glass-card .luxury-subheading {
+  color: var(--luxury-emerald-dark);
+}
+
+.glass-card .modern-text {
+  color: var(--foreground);
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  
+  /* Ensure text is readable */
+  color: var(--foreground);
+}
+
+.glass-nav * {
+  color: inherit;
+}
+
+.glass-nav .luxury-heading {
+  /* Ensure brand name is always readable */
+  color: var(--luxury-emerald-dark) !important;
+  -webkit-text-fill-color: var(--luxury-emerald-dark) !important;
+}
+
+.glass-nav .modern-text {
+  color: var(--foreground);
+}
+
+.premium-button {
+  background: var(--premium-gradient);
+  border: none;
+  color: white;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+}
+
+.premium-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.premium-button:hover::before {
+  left: 100%;
+}
+
+.luxury-accent {
+  position: relative;
+}
+
+.luxury-accent::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--premium-gradient);
+  border-radius: 1px;
+}
+
+/* Premium Background Elements */
+.premium-bg {
+  background: var(--background);
+  position: relative;
+  overflow: hidden;
+}
+
+.premium-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--premium-gradient-subtle);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.premium-bg::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.03) 0%, transparent 50%);
+  animation: rotate 60s linear infinite;
+  pointer-events: none;
+}
+
+/* Premium Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.animate-shimmer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: shimmer 2s infinite;
+}
+
+/* Premium Ornamental Elements */
+.ornament {
+  position: relative;
+  display: inline-block;
+  padding: 0 32px;
+}
+
+.ornament::before,
+.ornament::after {
+  content: '❖';
+  color: var(--luxury-gold);
+  font-size: 0.75rem;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.ornament::before {
+  left: 8px;
+}
+
+.ornament::after {
+  right: 8px;
+}
+
+/* Hide ornaments on smaller screens */
+@media (max-width: 768px) {
+  .ornament::before,
+  .ornament::after {
+    display: none;
+  }
+  
+  .ornament {
+    padding: 0;
+  }
+}
+
+/* Custom scrollbar styling with luxury theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(212, 175, 55, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--premium-gradient);
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--luxury-emerald-dark);
+}
+
+/* Luxury hover effects */
+.luxury-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.luxury-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Text readability utilities */
+.text-readable {
+  color: var(--foreground) !important;
+  text-shadow: none !important;
+}
+
+.text-luxury-safe {
+  color: var(--luxury-emerald-dark) !important;
+  font-weight: 500;
+}
+
+/* Ensure proper spacing and alignment */
+.luxury-container {
+  position: relative;
+  z-index: 10;
+}
+
+/* Better muted text for glass backgrounds */
+.glass-muted {
+  color: rgba(26, 41, 34, 0.7) !important;
+}
+
+/* Enhanced dropdown styling for better visibility */
+.luxury-dropdown {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--luxury-gold-light) !important;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15) !important;
+  min-width: 280px;
+  padding: 8px;
+}
+
+.luxury-dropdown * {
+  color: var(--foreground) !important;
+}
+
+.luxury-dropdown .luxury-subheading {
+  color: var(--luxury-emerald-dark) !important;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.luxury-dropdown .glass-muted {
+  color: rgba(26, 41, 34, 0.6) !important;
+}
+
+/* Improve dropdown item hover effect */
+.luxury-dropdown [role="menuitem"]:hover {
+  background: rgba(212, 175, 55, 0.1) !important;
+  border-radius: 8px;
+}
+
+.luxury-dropdown [role="menuitem"]:hover .luxury-subheading {
+  color: var(--luxury-gold-dark) !important;
+}
